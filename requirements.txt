@@ -1,0 +1,67 @@
+# =============================================================================
+# TaskFlow RAG Chatbot Microservice — Python Dependencies
+# =============================================================================
+# Install with: pip install -r requirements.txt
+# Each section is documented so you understand WHY each package is needed.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# 1. WEB FRAMEWORK & SERVER
+# -----------------------------------------------------------------------------
+# FastAPI: Modern async web framework with automatic OpenAPI docs generation.
+# Uvicorn: ASGI server that actually runs the FastAPI app. The [standard]
+#   extra installs uvloop (faster event loop) and httptools (faster HTTP parsing).
+fastapi==0.115.12
+uvicorn[standard]==0.34.2
+
+# -----------------------------------------------------------------------------
+# 2. DATABASE (PostgreSQL + pgvector)
+# -----------------------------------------------------------------------------
+# SQLAlchemy: Python ORM. The [asyncio] extra enables async database operations.
+# asyncpg: High-performance async PostgreSQL driver (used by SQLAlchemy async).
+# pgvector: Adds Vector column type to SQLAlchemy for storing embeddings.
+sqlalchemy[asyncio]==2.0.40
+asyncpg==0.30.0
+pgvector==0.3.6
+
+# -----------------------------------------------------------------------------
+# 3. AI / LLM FRAMEWORK (LangChain)
+# -----------------------------------------------------------------------------
+# langchain: Core orchestration framework for chaining prompts, LLMs, and tools.
+# langchain-community: Community integrations (Ollama, pgvector retriever, etc.).
+# langchain-huggingface: HuggingFace-specific LangChain integrations.
+langchain==0.3.25
+langchain-community==0.3.24
+langchain-huggingface==0.1.2
+
+# -----------------------------------------------------------------------------
+# 4. EMBEDDINGS
+# -----------------------------------------------------------------------------
+# sentence-transformers: Loads HuggingFace embedding models locally.
+#   We use 'all-MiniLM-L6-v2' which runs entirely on CPU with zero API costs.
+sentence-transformers==3.4.1
+
+# -----------------------------------------------------------------------------
+# 5. DATA VALIDATION & CONFIGURATION
+# -----------------------------------------------------------------------------
+# pydantic: Data validation using Python type hints (FastAPI's core dependency).
+# pydantic-settings: Reads environment variables into typed Python settings classes.
+# python-dotenv: Loads .env files into os.environ so pydantic-settings can read them.
+pydantic==2.11.3
+pydantic-settings==2.9.1
+python-dotenv==1.1.0
+
+# -----------------------------------------------------------------------------
+# 6. TASK QUEUE (for background ETL processing in Part 2)
+# -----------------------------------------------------------------------------
+# celery: Distributed task queue for running embedding jobs in the background.
+# redis: Python client for Redis (used as Celery's message broker + result backend).
+celery==5.4.0
+redis==5.3.0
+
+# -----------------------------------------------------------------------------
+# 7. HTTP CLIENT
+# -----------------------------------------------------------------------------
+# httpx: Modern async HTTP client. Used for internal health checks and
+#   potential outbound calls to Ollama or other services.
+httpx==0.28.1
